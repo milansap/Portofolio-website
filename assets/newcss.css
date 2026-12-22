@@ -252,6 +252,18 @@ button {
   color: var(--ink);
 }
 
+/* Outlined; an inset shadow keeps it the same size as the filled pills. */
+.pill--outline {
+  background: transparent;
+  color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.pill--outline:hover {
+  background: var(--silver);
+  color: var(--ink);
+}
+
 .pill--big {
   padding: 0.95rem 1.5rem;
   font-size: 0.8125rem;

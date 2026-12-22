@@ -1,12 +1,10 @@
 {
   "name": "portfolio-website",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "description": "Milan Sapkota's portfolio site — static HTML, CSS and JS",
   "scripts": {
     "bump": "node scripts/bump-assets.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "ISC",
-  "description": ""
+    "resume": "python scripts/build-resume.py"
+  }
 }

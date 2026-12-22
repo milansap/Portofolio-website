@@ -12,7 +12,9 @@ No build step: plain HTML, CSS and JavaScript, deployed as-is.
 | `assets/ptj.js` | All motion (GSAP + Lenis) plus menu, header theme, fit-to-width text and the static fallback |
 | `assets/contact.js` | Contact form submission via EmailJS |
 | `assets/img/` | Portraits (`hero-portrait.jpg` is the web-sized hero) and project screenshots |
-| `assets/Milan_Sapkota_Resume.pdf` | File served by the "Resume" / "Download CV" buttons |
+| `assets/Milan_Sapkota_Resume.pdf` | Frontend CV served by the "Download CV" buttons |
+| `assets/Milan_Sapkota_Resume_FullStack.pdf` | Full-stack (Node.js) CV, linked from the menu |
+| `scripts/build-resume.py` | Generates both CV PDFs (ReportLab) |
 
 External dependencies are loaded from CDNs: Google Fonts (Archivo variable),
 Unicons v4.0.8 for icons, GSAP 3.15 (core, ScrollTrigger, SplitText,
@@ -106,7 +108,10 @@ Failures surface inline in `#formStatus` rather than as browser alerts.
 
 - The hero uses `hero-portrait.jpg` (1100 px, ~165 KB). The project
   screenshots are still unoptimised PNGs; converting them to WebP is the next
-  easy performance win. `DSC_7498.jpg` (~3.9 MB) is only used as the social
+  easy performance win. `DSC_7498.jpg` (~150 KB) is only used as the social
   preview image.
-- `assets/Milan_Sapkota_Resume.pdf` must be replaced by hand whenever the CV
-  changes — the filename is referenced from the header pill and the menu in `index.html`.
+- The CVs are generated: edit the content in `scripts/build-resume.py` and run
+  `python scripts/build-resume.py` (needs `pip install reportlab`). It writes
+  `assets/Milan_Sapkota_Resume.pdf` (frontend, one page — linked from the header
+  pill and the menu) and `assets/Milan_Sapkota_Resume_FullStack.pdf` (Node.js /
+  full-stack, linked from the menu).
